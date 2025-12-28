@@ -1,19 +1,10 @@
-# requirements.txt - 智能行程规划 Agent 依赖列表
-
-# Streamlit 框架
 streamlit
-
-# LangChain/LangGraph 核心库
 langchain
 langchain-core
 langgraph
 pydantic
-
-# LLM 供应商集成
 langchain-openai
 langchain-deepseek
-
-# 辅助库
 requests
 numpy
 python-dotenv
