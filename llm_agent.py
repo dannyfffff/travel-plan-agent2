@@ -14,7 +14,14 @@ import logging
 from state import Location
 from openai import OpenAI
 
+print(f"DEBUG LLM Init: LLM_MODEL Type: {type(LLM_MODEL)}, Value: '{LLM_MODEL}'")
+print(f"DEBUG LLM Init: TEMPERATURE Type: {type(TEMPERATURE)}, Value: {TEMPERATURE}")
+print(f"DEBUG LLM Init: DEEPSEEK_API_KEY Status: {'Set' if DEEPSEEK_API_KEY else 'MISSING!'}")
 
+# 如果 DEEPSEEK_API_KEY 缺失，主动抛出错误，不要让 Pydantic 混淆错误信息
+if not DEEPSEEK_API_KEY:
+    raise ValueError("DEEPSEEK_API_KEY is missing. Please check Streamlit Secrets.")
+    
 llm = ChatDeepSeek(
     model=LLM_MODEL,
     temperature=TEMPERATURE,
