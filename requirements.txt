@@ -2,7 +2,7 @@ streamlit
 langchain
 langchain-core
 langgraph
-pydantic
+pydantic==2.5.3
 langchain-openai
 langchain-deepseek
 requests
